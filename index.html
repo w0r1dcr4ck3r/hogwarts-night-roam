@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 0 30 16 16 32 2 16Z%22 fill=%22%23edce91%22/%3E%3Cpath d=%22M16 5 19 14 26 16 19 18 16 27 13 18 6 16 13 14Z%22 fill=%22%23091220%22/%3E%3C/svg%3E"><title>霍格沃茨 · 月夜漫游</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="arrival">
+<canvas id="world" aria-label="霍格沃茨三维校园"></canvas>
+<div id="hud" inert>
+ <div class="shade"></div>
+ <header><svg class="crest" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M56 15a28 28 0 1 0 10 35M36 7a33 33 0 0 0 4 66q11-1 20-9" opacity=".65"/>
+ <path d="M14 60h52l-5-6V37h3l-7-16-6 16h2v8l-8-6V26h2L40 6l-7 20h2v13l-6 4V32h2l-6-13-6 13h2v19zM17 56h46M33 26h14M19 32h12M51 37h13M29 56V43l10-8 11 9v12M35 56v-8l4-4 4 4v8M25 36v5m15-11v2m17 9v6M40 6V2m0 1 8 1-8 3"/>
+ <path fill="currentColor" stroke="none" d="M62 2l1.7 7.6L70 12l-6.3 2L62 22l-2-8-6-2 6-2.4zM12 17l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM69 41l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM40 64l4 4-4 5-4-5z"/>
+ </svg><div>霍格沃茨<small>HOGWARTS</small></div></header>
+ <div id="compass"><div id="scale"></div></div>
+ <nav>
+ <button data-icon="music" title="音乐" id="music"></button>
+ <button data-icon="eye" title="隐藏界面 (H)" id="hide"></button>
+ <button data-icon="help" title="操作与设置 (?)" id="help"></button>
+ <button data-icon="full" title="全屏 (F)" id="full"></button>
+ </nav>
+ <div id="points"></div>
+ <footer>
+ <div id="place"><div class="rose"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="29"/><circle cx="40" cy="40" r="25" stroke-dasharray="1 3"/><path d="M17 17 40 33 63 17 47 40 63 63 40 47 17 63 33 40Z" stroke-opacity=".6"/>
+ <g id="needle"><path d="M40 1 47 33 76 40 47 47 40 75 33 47 4 40 33 33Z" fill="#101d2d"/><path d="M40 1V40L47 33ZM76 40H40L47 47ZM40 75V40L33 47ZM4 40H40L33 33Z" fill="currentColor"/></g><circle cx="40" cy="40" r="5" fill="#142339"/><circle cx="40" cy="40" r="2" fill="currentColor"/></svg></div><div><b id="current"></b><small id="english"></small></div></div>
+ <div id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><i data-icon="mouse"></i> 拖动视角</span><span><kbd>E</kbd><kbd>Q</kbd> 升降</span><span><kbd>Shift</kbd> 加速</span></div>
+ <button id="guide"><i data-icon="book"></i>地点导览<kbd>M</kbd></button>
+ </footer>
+ <div id="touch"><div id="pad"><div></div></div><div id="lift"><button id="up">↑</button><button id="down">↓</button></div></div>
+</div>
+<button id="restore" data-icon="eye" title="显示界面"></button>
+<section id="tour" hidden><div id="progress"></div><span id="route"></span><button id="pause" title="暂停"></button><button id="stop">自由漫游</button></section>
+<div id="toast"></div>
+<dialog id="gallery">
+<button class="close" data-icon="close" title="关闭"></button>
+<small>CAMPUS GUIDE</small><h2>地点导览</h2>
+<div id="routes"><button data-tour="0"><i data-icon="play"></i>庭院至礼堂 <small>21 秒</small></button><button data-tour="1"><i data-icon="play"></i>西翼至图书馆 <small>34 秒</small></button></div>
+<div class="subtitle"><span>自由前往</span><span id="visited"></span></div><div id="tiles"></div>
+</dialog>
+<dialog id="settings">
+<button class="close" data-icon="close" title="关闭"></button><small>EXPLORATION</small><h2>漫游设置</h2>
+<div class="row">沿视线前后移动及平移 <span>W　A　S　D</span></div>
+<div class="row">垂直升降 <span>E / 空格　Q</span></div>
+<div class="row">转动视角（X 回正） <span>拖动屏幕 / 方向键</span></div>
+<div class="row">加速、慢行 <span>Shift　C</span></div>
+<div class="row">调整视野、回到黑湖 <span>滚轮　R</span></div>
+<div class="row">地点导览、隐藏界面 <span>M　H</span></div>
+<div class="row">穿墙漫游（G） <button id="ghost">关闭</button></div>
+<div class="row">地标提示 <button id="pins">开启</button></div>
+<label class="row">降雪（N） <select id="snow"><option value="0">无雪</option><option value="0.48">小雪</option><option value="1" selected>飘雪</option><option value="1.92">大雪</option></select></label>
+<label class="row">夜景亮度 <input type="range" id="brightness" min="70" max="150" value="100"></label>
+<label class="row">渲染精度 <select id="quality"><option value="1">高清</option><option value="0.72">均衡</option><option value="0.5">流畅</option></select></label>
+</dialog>
+<dialog id="sound">
+<button class="close" data-icon="close" title="关闭"></button><small>SOUNDTRACK</small><h2>夜间配乐</h2>
+<button id="spotify" class="wide"><i data-icon="music"></i>海德薇主题曲 · John Williams</button>
+<div id="player"></div><p>通过 <a href="https://open.spotify.com/track/1n8NKQRg8LVHy7oUhUgbFF" target="_blank" rel="noopener">Spotify</a> 在线播放。部分地区或未登录时仅提供试听。</p>
+<div class="subtitle">离线循环播放</div>
+<button class="wide" id="score">《夜巡》原创配乐</button>
+<button class="wide" id="file">选择本地音乐</button><input type="file" id="upload" accept="audio/*" hidden>
+<audio id="audio" loop controls hidden></audio>
+<button id="quiet">停止音乐</button>
+</dialog>
+<main id="welcome" aria-label="欢迎来到霍格沃茨">
+ <div class="dust" aria-hidden="true"></div>
+ <div id="invitation">
+  <svg class="crown" aria-hidden="true" viewBox="0 0 300 108" stroke="currentColor" stroke-width="1.15" fill="none" stroke-linejoin="round">
+   <path d="M10 82H92l9-5 7 5h84l7-5 9 5h82M57 87h57l8-5m56 0 8 5h57M75 82l-8 5-8-5m182 0-8 5-8-5" opacity=".75"/>
+   <circle cx="150" cy="51" r="44" stroke-dasharray="1 4"/><path d="M115 69a39 39 0 0 1 70 0M112 60a35 35 0 0 1 4-30m72 30a35 35 0 0 0-4-30" opacity=".8"/>
+   <path d="M105 82V63l-4 1 8-22 8 22-4-1v8l10-9V43h-3l7-22 8 22h-3v12l11-9V33h-3l10-28 10 28h-3v13l11 9V43h-3l8-22 7 22h-3v19l10 9v-8l-4 1 8-22 8 22-4-1v19M118 82V70l18-12v-6m46 30V70l-18-12v-6M132 82V66l18-15 18 15v16M138 82V67l12-10 12 10v15M146 82V72l4-5 4 5v10M127 48v8m46-8v8m-23-18v8m-41 20v6m82-6v6M150 6V1l11 3-11 3M127 23v-8l-8 3 8 2m46 3v-8l8 3-8 2"/>
+   <path d="M86 35l2.5 8L96 46l-7.5 2L86 56l-2-8-7-2 7-3zm126-11 2 7 7 2-7 2-2 8-2-8-7-2 7-2zM97 22l1 4 4 1-4 1-1 4-1-4-4-1 4-1zm124 33 1 4 5 1-5 1-1 4-1-4-4-1 4-1zM150 88l4 6-4 6-4-6z" stroke="none" fill="currentColor"/>
+  </svg>
+  <div class="roman">HOGWARTS</div>
+  <h1>霍格沃茨</h1>
+  <div class="subtitle-night">月夜漫游</div>
+  <div id="frame"><button id="enter" disabled><span>进入游戏</span></button></div>
+  <div id="status" role="status">正在点亮城堡的窗灯…</div>
+ </div>
+ <button id="openingMusic" aria-label="选择背景音乐" title="选择背景音乐"><i data-icon="music"></i>背景音乐</button>
+</main>
+<script src="game.js"></script>
+</body></html>
+
+
