@@ -49,7 +49,7 @@ kbd{font:13px Georgia;letter-spacing:0;border-radius:4px;min-width:23px;height:2
 #load{display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#162c45,#060d18);letter-spacing:7px;font:28px var(--serif);transition:opacity .5s;z-index:9}
 #load small{margin-top:20px;font-size:13px}#load span{color:var(--gold)}
 #toast,#tour{position:fixed;left:50%;bottom:142px;transform:translateX(-50%);background:#081528eb;padding:12px 24px;letter-spacing:1px;box-shadow:0 0 22px #01081166;border:1px solid var(--line)}
-#toast{opacity:0;pointer-events:none;transition:opacity .3s;text-align:center}
+#toast{opacity:0;pointer-events:none;transition:opacity .3s;text-align:center;width:max-content;max-width:86vw}
 #tour{display:flex;align-items:center;gap:15px;white-space:nowrap;padding:10px 16px}
 #progress{height:2px;position:absolute;bottom:0;left:0;background:var(--gold)}
 #tour button,#quiet,.row button{color:var(--gold);padding:5px 9px;border:1px solid var(--line);border-radius:3px}
